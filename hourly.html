@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>価格＆時給換算シミュレーション</title>
+<style>
+body{font-family:"Noto Sans JP",sans-serif;margin:0;background:#f8fafc;color:#111827}main{max-width:980px;margin:auto;padding:32px 20px}.card{background:#fff;border:1px solid #d1d5db;padding:28px}.eyebrow{color:#0f766e;font-weight:700}h1{font-size:32px;line-height:1.35}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px;margin:24px 0}label{font-weight:700;display:block;margin-bottom:8px}input{width:100%;box-sizing:border-box;padding:12px;border:1px solid #9ca3af;font-size:18px}button{background:#0f766e;color:#fff;border:0;padding:14px 24px;font-size:18px;font-weight:700;cursor:pointer}table{width:100%;border-collapse:collapse;margin-top:28px}th{background:#111827;color:#fff;padding:16px;text-align:left}td{border:1px solid #d1d5db;padding:16px;font-weight:700}td:last-child{text-align:right;color:#0f766e;font-size:20px}.note{background:#f8fafc;border-left:6px solid #0f766e;padding:16px;margin-top:24px;line-height:1.7}a{color:#0f766e;font-weight:700}
+</style></head><body><main><section class="card">
+<div class="eyebrow">第7章　価格計算表（ワークシート）</div>
+<h1>あなたの価格＆時給換算シミュレーション</h1>
+<p>価格、目標金額、手数料、初期費用、使った時間を入れると、必要な販売数・手残り・時給換算を計算します。</p>
+<div class="grid">
+<div><label>価格（円）</label><input id="price" type="number" value="4980"></div>
+<div><label>目標金額（円）</label><input id="target" type="number" value="50000"></div>
+<div><label>手数料（％）</label><input id="fee" type="number" value="0" step="0.1"></div>
+<div><label>初期費用（円）</label><input id="cost" type="number" value="0"></div>
+<div><label>使った時間（時間）</label><input id="hours" type="number" value="10" step="0.5"></div>
+<div><label>目標時給（円）</label><input id="hourlyTarget" type="number" value="2000"></div>
+</div>
+<button onclick="run()">計算する</button>
+<div id="result"></div>
+<div class="note">ご注意：この計算は作例やシミュレーションのためのものであり、実際の売上や利益を保証するものではありません。手数料は利用する売り場ごとに異なるため、販売前に必ず公式の最新情報をご確認ください。<br><a href="./">販売数シミュレーションへ戻る</a></div>
+</section></main>
+<script>
+const yen=v=>Math.round(v).toLocaleString('ja-JP')+'円';
+function run(){
+ const p=Number(price.value),t=Number(target.value),f=Math.min(Math.max(Number(fee.value||0),0),99.9)/100,c=Number(cost.value||0),h=Number(hours.value),ht=Number(hourlyTarget.value||0);
+ if(!(p>0&&t>0&&h>0)){result.innerHTML='<p>価格・目標金額・使った時間は0より大きい数字を入れてください。</p>';return;}
+ const net=p*(1-f),count=Math.ceil(t/net),gross=p*count,feeAmount=gross*f,remain=gross-feeAmount-c,hourly=remain/h;
+ const needForHourly=ht>0?Math.ceil((ht*h+c)/net):0;
+ result.innerHTML=`<table><tr><th>項目</th><th>計算結果</th></tr>
+ <tr><td>必要な販売数</td><td>約${count.toLocaleString()}件</td></tr>
+ <tr><td>売上合計</td><td>${yen(gross)}</td></tr>
+ <tr><td>手数料</td><td>${yen(feeAmount)}</td></tr>
+ <tr><td>手残り（売上−手数料−初期費用）</td><td>${yen(remain)}</td></tr>
+ <tr><td>時給換算（手残り÷使った時間）</td><td>${yen(hourly)}／時間</td></tr>
+ <tr><td>目標時給に必要な販売数</td><td>約${needForHourly.toLocaleString()}件</td></tr></table>`;
+}
+run();
+</script></body></html>

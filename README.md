@@ -15,3 +15,7 @@ Google Apps ScriptのWebアプリとして動く販売数シミュレーショ�
 初期値は入口980円、本命2,980円、完成版4,980円、目標1万円・5万円・10万円、手数料0％です。
 
 これは作例計算であり、実際に売れる保証ではありません。
+
+## 公開ページ
+- 販売数シミュレーション: https://umemura-raisecolor.github.io/sales-simulation-gas/
+- 価格＆時給換算シミュレーション: https://umemura-raisecolor.github.io/sales-simulation-gas/hourly.html
